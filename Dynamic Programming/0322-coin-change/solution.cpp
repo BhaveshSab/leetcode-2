@@ -1,0 +1,28 @@
+class Solution {
+public:
+    int solve(vector<int>& coins, int amount, vector<int>& dp) {
+        if (amount == 0) return 0;
+        if (amount < 0) return INT_MAX;
+        
+        // If we have already calculated this amount, return it
+        if (dp[amount] != -2) return dp[amount];
+
+        int mini = INT_MAX;
+        for (int coin : coins) {
+            int res = solve(coins, amount - coin, dp);
+            if (res != INT_MAX) {
+                mini = min(mini, 1 + res);
+            }
+        }
+        
+        // Store the result in dp array before returning
+        return dp[amount] = mini;
+    }
+
+    int coinChange(vector<int>& coins, int amount) {
+        // Initialize DP array with -2 (unvisited)
+        vector<int> dp(amount + 1, -2);
+        int ans = solve(coins, amount, dp);
+        return (ans == INT_MAX) ? -1 : ans;
+    }
+};
