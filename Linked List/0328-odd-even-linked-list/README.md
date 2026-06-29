@@ -1,0 +1,59 @@
+# 328. Odd Even Linked List
+
+![Medium](https://img.shields.io/badge/Difficulty-Medium-ffc01e?style=flat-square) [Open on LeetCode](https://leetcode.com/problems/odd-even-linked-list/)
+
+`Linked List`
+
+## Approach
+
+Accepted medium solution in cpp.
+Relevant topics: Linked List.
+
+## Complexity
+
+- **Time:** _not analysed_
+- **Space:** _not analysed_
+
+## Solution (cpp)
+
+```cpp
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+class Solution {
+public:
+    ListNode* oddEvenList(ListNode* head) {
+        
+        if (head == nullptr || head->next == nullptr) {
+            return head;
+        }
+        
+        ListNode* odd = head;             
+        ListNode* even = head->next;      
+        ListNode* evenHead = even;        
+        while (even != nullptr && even->next != nullptr) {
+            odd->next = even->next;        
+            odd = odd->next;              
+            
+            even->next=odd->next;   
+            even = even->next;             
+        }
+
+        odd->next = evenHead;
+        return head;
+    }
+};
+```
+
+---
+
+**Runtime** 0 ms · **Memory** 15.7 MB
+
+<sub>Synced by AILeetHub on 2026-06-29.</sub>
